@@ -75,6 +75,7 @@ Not all clients appear in the API Manager UI. To view the client count, use the 
 * Connected apps accessible by external organizations: 20
 * Connected apps per root organization: 2000
 * Scope assignments per connected application: 1000
+* Authentication failures on the token endpoint: 10 per 120 seconds for each client ID and IP address combination. For more information, see xref:creating-connected-apps-dev.adoc#rate-limiting-on-token-requests[Rate Limiting on Token Requests].
 
 === User Token Limits
 
