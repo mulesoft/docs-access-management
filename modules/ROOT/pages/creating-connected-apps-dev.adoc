@@ -60,6 +60,26 @@ Anypoint Platform supports these grant types:
 
 For more information and examples on how to use each grant type, see the https://dev-portal.mulesoft.com/apis/access-management.html[Connected App Examples] in the Access Management API documentation.
 
+[[rate-limiting-on-token-requests]]
+=== Rate Limiting on Token Requests
+
+The token endpoint, `/accounts/api/v2/oauth2/token`, limits authentication failures to protect against repeated invalid requests. The limit applies to all grant types.
+
+* *Limit*: 10 authentication failures in a fixed 120-second window.
+* *Scope*: Each combination of client ID and IP address has its own limit. The limit isn't shared across your organization.
+* *Successful requests*: Successful token requests don't count toward the limit.
+
+When you exceed the limit, the token endpoint returns an HTTP `429 Too Many Requests` status code. The response body includes the time to wait before you retry. The response doesn't include a `Retry-After` header.
+
+Apps and workloads that share the same client ID and IP address also share the same limit window. If several workloads use one connected app from the same egress IP address, failures in one workload can cause `429` errors in the others.
+
+To avoid `429` errors:
+
+* Cache access tokens and reuse them until they expire. Don't request a new token for each operation.
+* Avoid sending concurrent token requests from the same client ID and IP address.
+* When you receive a `429` response, read the wait time from the response body and wait that long before you retry.
+* Check that the client ID, client secret, and grant type parameters are correct, so that requests don't fail authentication.
+
 [[auth-code]]
 === Authorization Code
 
@@ -199,3 +219,4 @@ For more information about how to embed the button, see the https://anypoint-web
 * https://dev-portal.mulesoft.com/apis/access-management.html[Access Management API - Connected App Examples]
 * xref:connected-apps-developers.adoc[]
 * xref:connected-apps-org-admin.adoc[]
+* xref:troubleshoot-access-management.adoc[]
