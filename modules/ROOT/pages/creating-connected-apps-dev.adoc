@@ -63,7 +63,7 @@ For more information and examples on how to use each grant type, see the https:/
 [[rate-limiting-on-token-requests]]
 === Rate Limiting on Token Requests
 
-The token endpoint, `/accounts/api/v2/oauth2/token`, limits authentication failures to protect against repeated invalid requests. The limit applies to all grant types.
+The token endpoints, `/accounts/api/v2/oauth2/token` and `/accounts/oauth2/token`, limit authentication failures to protect against repeated invalid requests. The limit applies to all grant types.
 
 * *Limit*: 10 authentication failures in a fixed 120-second window.
 * *Scope*: Each combination of client ID and IP address has its own limit. The limit isn't shared across your organization.
