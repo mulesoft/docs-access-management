@@ -58,7 +58,7 @@ Solution: Add the `openid`, `profile`, and `email` scopes to the client manually
 [[token-requests-return-429]]
 === Token Requests Return a 429 Error
 
-When you request an access token from the `/accounts/api/v2/oauth2/token` endpoint, you receive an HTTP `429 Too Many Requests` response.
+When you request an access token from the `/accounts/api/v2/oauth2/token` or `/accounts/oauth2/token` endpoint, you receive an HTTP `429 Too Many Requests` response.
 
 Cause: The client ID and IP address you're using exceeded the limit of 10 authentication failures in 120 seconds. Other apps or workloads that share the same client ID and IP address count toward the same limit.
 
