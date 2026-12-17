@@ -1,27 +1,31 @@
 = Anypoint Platform Environments
+:keywords: environments, production environment, sandbox environment, design environment, client provider, client ID, client secret, Anypoint Access Management
 :page-aliases: managing-cloudhub-environments.adoc
 
-Anypoint Platform lets you create and manage separate deployment environments for APIs and applications. Environments are independent from each other, so you can test applications under the same conditions as your production environment.
+Anypoint Platform lets you create and manage separate deployment environments for APIs and applications. Organization Administrators manage environments in Anypoint Access Management. They create, modify, and delete environments, associate client providers with them, and view the client ID and client secret of each environment. Environments are independent from each other, so you can test applications under the same conditions as your production environment.
 
+[[types-of-environments]]
 == Types of Environments
 
-Anypoint Platform supports the following types of environments:
+Anypoint Platform supports three types of environments: production, sandbox, and design.
 
 * **Production environment**: Provides a production environment where you can deploy applications and APIs publicly.
 
-* **Sandbox environment**: Provides useful environments for development and testing. By default, Anypoint Platform accounts are created with one sandbox environment with one vCore assigned to it.
+* **Sandbox environment**: Provides useful environments for development and testing. By default, Anypoint Platform accounts are created with one sandbox environment with one virtual core (vCore) assigned to it.
 +
-Sandbox environments enable you to safely test an application without affecting the production environment. For example, you can create a sandbox environment for a QA team where they can test new releases of applications before deploying in production. You can add users to a sandbox environment without permitting them to access the production environment. This helps to secure your production environment and eliminate the risk of a developer accidentally changing an application in production. Once you are sure an application is safe to expose to users, you can easily promote the application from a sandbox environment to a production environment.
+Sandbox environments enable you to safely test an application without affecting the production environment. For example, you can create a sandbox environment for a QA team where they can test new releases of applications before deploying in production. You can add users to a sandbox environment without permitting them to access the production environment. This helps to secure your production environment and eliminate the risk of a developer accidentally changing an application in production. Once you are sure an application is safe to expose to users, you can promote the application from a sandbox environment to a production environment.
 
-* **Design environment**: Enables you to test and run applications at design time. This environment is used by the Design Center application. By default, a new Anypoint Platform account contains one design environment with one vCore assigned to it. Only applications deployed from Design Center can target this environment; you can't deploy an application to a runtime registered in the Design environment using Runtime Manager.
+* **Design environment**: Enables you to test and run applications at design time. Design Center uses this environment. By default, a new Anypoint Platform account contains one design environment with one vCore assigned to it. Only applications deployed from Design Center can target this environment; you can't deploy an application to a runtime registered in the Design environment using Anypoint Runtime Manager.
 
-== Adding Users to an Environment
+[[adding-users-to-an-environment]]
+== Grant Users Access to an Environment
 
-You cannot grant users access to an environment directly. To grant a user access to an environment use role permissions. See xref:roles.adoc#assigning-permissions-to-roles[Assigning Permissions to Roles] for more information.
+You can't grant users access to an environment directly. Grant access through role permissions instead. For the steps, see xref:roles.adoc#assigning-permissions-to-roles[Assigning Permissions to Roles].
 
-== To Create a New Environment
+[[create-a-new-environment]]
+== Create an Environment
 
-To create a new environment or manage an existing environment:
+You create an environment from the *Environments* tab of your root organization in Anypoint Access Management. To create an environment:
 
 include::partial$include-nav-steps-org-admin.adoc[]
 
@@ -31,19 +35,25 @@ include::partial$include-nav-environments.adoc[]
 . Enter a name for the environment.
 . Select the environment type.
 +
-NOTE: You cannot change the environment type after you create your environment.
+NOTE: You can't change the environment type after you create your environment.
 
 . Select at least one xref:managing-api-clients.adoc[client provider] for your environment.
-. Optionally, if you added more than one client provider, click *Set as default* to designate a default client provider. If you do not select a default client provider, the first client provider that you added is the default.
+. Optionally, if you added more than one client provider, click *Set as default* to designate a default client provider. If you don't select a default client provider, the first client provider that you added is the default.
 . Click *Create*.
 
-image::environments.png[The Environments interface in Access Management]
+image::environments.png[The Environments tab of the root organization in Anypoint Access Management, with a Create environment button and a table that lists the name, type, and default client provider of each environment]
 
 [NOTE]
-* Depending on your CloudHub subscription, you might have restrictions on the number and type of environments you can create.
-* If you create a new environment using the name of an existing environment, `-<n>` is appended to the name of the new environment. `<n>` is an incremental number.
+====
+Depending on your CloudHub subscription, you might have restrictions on the number and type of environments you can create.
 
-== To Modify or Delete an Existing Environment
+If you create an environment with the same name as an existing environment, Anypoint Platform appends `-<n>` to the name of the new environment. `<n>` is an incremental number.
+====
+
+[[to-modify-or-delete-an-existing-environment]]
+== Modify or Delete an Environment
+
+From the *Environments* tab of your root organization in Anypoint Access Management, you can rename an environment, change its client providers, or delete it. To modify or delete an environment:
 
 include::partial$include-nav-steps-org-admin.adoc[]
 
@@ -53,23 +63,24 @@ include::partial$include-nav-environments.adoc[]
 +
 * Modify the environment:
 ** Enter a new name for the environment.
-** Add at least one client provider.
+** Add at least one client provider. For the steps, see <<add-an-idp-to-an-existing-environment,Associate a Client Provider with an Existing Environment>>.
 ** Designate a default client provider if the environment uses more than one client provider.
 +
 Click *Update* to save your changes.
 * Click *Delete* to delete the environment.
 
-== To View the Client ID and Client Secret for an Environment
+[[view-the-client-id-and-client-secret-for-an-environment]]
+== View the Client ID and Client Secret for an Environment
 
-Each environment has a client ID and a client secret used for authentication. You must use these values to  configure a customer-hosted Mule Runtime or legacy API Gateway to be able to deploy proxies or APIs to CloudHub.
+Each environment has a client ID and a client secret that the environment uses for authentication. To deploy proxies or APIs to CloudHub, you must use these values to configure a customer-hosted Mule runtime or a legacy API Gateway.
 
-To view the client ID and secret for your environment:
+To view the client ID and client secret for an environment:
 
 include::partial$include-nav-steps-org-admin.adoc[]
 
 include::partial$include-nav-environments.adoc[]
 
-. Click the name of the environment whose client ID/secret you want to view.
+. Click the name of the environment whose client ID and client secret you want to view.
 
 [NOTE]
 --
@@ -79,7 +90,7 @@ To change the client secret for an environment, see https://help.salesforce.com/
 [[add-an-idp-to-an-existing-environment]]
 == Associate a Client Provider with an Existing Environment
 
-If your organization administrator provides multiple xref:managing-api-clients.adoc[client providers] for your organization, you can add them to existing environments. If you did not associate a client provider with the environment when you created it, the default client provider is the Anypoint Platform client provider.
+If your organization administrator provides multiple xref:managing-api-clients.adoc[client providers] for your organization, you can associate those client providers with existing environments. If you did not associate a client provider with the environment when you created it, the default client provider is the Anypoint Platform client provider.
 
 To associate a client provider with an existing environment:
 
@@ -92,14 +103,16 @@ include::partial$include-nav-environments.adoc[]
 . If you added more than one client provider, click *Set as default* to designate a default client provider.
 . Click *Update*.
 
-The update applies only to new APIs in this environment. If you want to change the client provider for an existing API, you can do that by xref:api-manager::edit-api-endpoint-task.adoc[editing the API in API Manager] and selecting the client provider from the *Client provider* dropdown.
+Associating a client provider with an existing environment applies only to new APIs in that environment. To change the client provider for an existing API, xref:api-manager::edit-api-endpoint-task.adoc[edit the API in Anypoint API Manager] and select the client provider from the *Client provider* dropdown.
 
 [[remove-an-idp-from-an-environment]]
 == Remove a Client Provider from an Environment
 
-You can remove a client provider from an environment at any time. However, prior to removing the default client provider, specify another client provider as default.
+You can remove a client provider from an environment at any time. However, before you remove the default client provider, specify another client provider as default.
 
 When you remove all external client providers from an environment, the built-in Anypoint Platform client provider becomes the default client provider for that environment.
+
+To remove a client provider from an environment:
 
 include::partial$include-nav-steps-org-admin.adoc[]
 
@@ -107,8 +120,14 @@ include::partial$include-nav-environments.adoc[]
 
 . Click the name of the environment.
 . If the client provider that you want to remove is the default, click *Set as default* next to the name of a different client provider.
-+
 . Click the *Remove* button next to the name of the client provider that you want to remove.
 . Click *Update*.
 
-The client provider is removed. Any assets or APIs that were associated with the client provider continue to use it until you associate them with a new client provider.
+Anypoint Platform removes the client provider from the environment. Assets and APIs that were associated with the removed client provider continue to use it until you associate them with a new client provider.
+
+== See Also
+
+* xref:roles.adoc[]
+* xref:business-groups.adoc[]
+* xref:managing-api-clients.adoc[]
+* xref:users.adoc[]
