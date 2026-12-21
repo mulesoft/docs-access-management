@@ -34,6 +34,8 @@ Built-in authenticator:: Registers a physical authentication device, such as Tou
 Security key:: Registers a security key, such as Yubico YubiKey or Google Titan Security Key, to your account. Connect the security key to your computer to verify your identity when you log in to Anypoint Platform.
 
 Salesforce Authenticator:: Registers the Salesforce Authenticator mobile app to send you push notifications verifying your identity when you log in to Anypoint Platform.
++
+NOTE: Salesforce is retiring the Salesforce Authenticator app on October 31, 2027. For more information, see https://help.salesforce.com/s/articleView?id=005467485&type=1[Salesforce Authenticator Retirement].
 
 [[exempt-mfa-users]]
 == Exclude Exempt Accounts from Multi-Factor Authentication
